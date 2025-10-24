@@ -1,0 +1,21 @@
+{
+  "name": "doc-detect",
+  "version": "1.0.0",
+  "description": "Document detection and manipulation analysis application",
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev": "npm run dev:backend & npm run dev:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "start:backend": "cd backend && npm start"
+  },
+  "keywords": [
+    "document-analysis",
+    "ollama",
+    "llm",
+    "manipulation-detection"
+  ],
+  "author": "",
+  "license": "ISC"
+}
