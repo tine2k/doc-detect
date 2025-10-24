@@ -80,7 +80,13 @@ function DocumentUpload({ onAnalysisComplete, onAnalysisStart, onError, isAnalyz
         if (xhr.status === 200) {
           const response = JSON.parse(xhr.responseText)
           if (response.success) {
-            onAnalysisComplete(response.data)
+            // Pass the full response including file info
+            onAnalysisComplete({
+              ...response.data,
+              fileUrl: response.fileUrl,
+              mimeType: response.mimeType,
+              filename: response.filename
+            })
           } else {
             onError(response.error || 'Failed to analyze document')
           }

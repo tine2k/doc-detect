@@ -1,4 +1,6 @@
-function ResultsDisplay({ result, onNewUpload }) {
+import DocumentPreview from './DocumentPreview';
+
+function ResultsDisplay({ result, onNewUpload, fileUrl, mimeType, filename }) {
   // Parse manipulation likelihood if it's a string
   const getManipulationScore = () => {
     if (typeof result.manipulationLikelihood === 'number') {
@@ -17,7 +19,7 @@ function ResultsDisplay({ result, onNewUpload }) {
   const isLowRisk = manipulationScore <= 40
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-8">
+    <div className="w-full max-w-7xl mx-auto px-4">
       <div className="flex justify-between items-start mb-6">
         <h2 className="text-2xl font-bold text-gray-800">Analysis Results</h2>
         <button
@@ -27,6 +29,22 @@ function ResultsDisplay({ result, onNewUpload }) {
           Upload New Document
         </button>
       </div>
+
+      {/* Responsive grid: stacked on mobile, side-by-side on large screens */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Left column: Document Preview */}
+        {fileUrl && (
+          <div>
+            <DocumentPreview
+              fileUrl={fileUrl}
+              mimeType={mimeType}
+              filename={filename}
+            />
+          </div>
+        )}
+
+        {/* Right column: Analysis Results */}
+        <div className="bg-white rounded-lg shadow-lg p-8">
 
       {/* Manipulation Risk Alert */}
       {isHighRisk && (
@@ -192,6 +210,8 @@ function ResultsDisplay({ result, onNewUpload }) {
           <p>Analysis Confidence: {result.confidence}</p>
         </div>
       )}
+        </div>
+      </div>
     </div>
   )
 }

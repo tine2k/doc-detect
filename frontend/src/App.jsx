@@ -59,6 +59,9 @@ function App() {
             <ResultsDisplay
               result={analysisResult}
               onNewUpload={handleNewUpload}
+              fileUrl={analysisResult.fileUrl}
+              mimeType={analysisResult.mimeType}
+              filename={analysisResult.filename}
             />
           )}
         </div>
