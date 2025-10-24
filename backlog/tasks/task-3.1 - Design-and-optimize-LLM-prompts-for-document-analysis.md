@@ -1,9 +1,10 @@
 ---
 id: task-3.1
 title: Design and optimize LLM prompts for document analysis
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2025-10-24 20:05'
+updated_date: '2025-10-24 20:59'
 labels: []
 dependencies: []
 parent_task_id: task-3
