@@ -4,8 +4,10 @@ title: Build backend API with Ollama integration
 status: To Do
 assignee: []
 created_date: '2025-10-24 19:58'
+updated_date: '2025-10-24 19:58'
 labels: []
-dependencies: []
+dependencies:
+  - task-2
 priority: high
 ---
 
