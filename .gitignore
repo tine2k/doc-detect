@@ -1,12 +1,1 @@
-node_modules/
-dist/
-.env
-*.log
-.DS_Store
-
-# Backend
-backend/uploads/
-
-# Frontend
-frontend/dist/
-frontend/.vite/
+.claude/
