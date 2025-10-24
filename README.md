@@ -1,6 +1,6 @@
 # Document Detection & Manipulation Analysis
 
-A full-stack web application for analyzing document images to identify document type, extract person information, and detect potential manipulation using local LLM processing via Ollama.
+A full-stack web application for analyzing document images to identify document type, extract person information, and detect potential manipulation using LayoutLM Document QA model.
 
 ## Features
 
@@ -20,11 +20,12 @@ A full-stack web application for analyzing document images to identify document 
 ### Backend
 - Node.js with Express
 - Multer for file uploads
-- Ollama integration for LLM processing
+- Python FastAPI microservice for LayoutLM integration
 
 ### LLM
-- Local Ollama installation
-- Vision model (LLaVA recommended)
+- LayoutLM Document QA (impira/layoutlm-document-qa)
+- PyTorch with Apple Silicon MPS support
+- Python microservice architecture
 
 ## Prerequisites
 
@@ -32,20 +33,24 @@ Before you begin, ensure you have the following installed:
 
 - **Node.js** (v20.17.0 or higher)
 - **npm** (v10.x or higher)
-- **Ollama** (installed and running locally)
+- **Python** (v3.12 or higher)
+- **pip** (Python package manager)
+- **Tesseract OCR** (required by LayoutLM)
 
-### Installing Ollama
+### Installing Tesseract OCR
 
-1. Visit [https://ollama.ai](https://ollama.ai) and download Ollama for your operating system
-2. Install Ollama
-3. Pull a vision model (recommended: LLaVA):
-   ```bash
-   ollama pull llava
-   ```
-4. Verify Ollama is running:
-   ```bash
-   ollama list
-   ```
+#### macOS
+```bash
+brew install tesseract
+```
+
+#### Ubuntu/Debian
+```bash
+sudo apt-get install tesseract-ocr
+```
+
+#### Windows
+Download from [GitHub](https://github.com/UB-Mannheim/tesseract/wiki)
 
 ## Installation
 
@@ -58,13 +63,7 @@ cd doc-detect
 
 ### 2. Install all dependencies
 
-Install dependencies for both frontend and backend:
-
-```bash
-npm run install:all
-```
-
-Or install manually:
+#### Install Node.js dependencies
 
 ```bash
 # Install root dependencies (if any)
@@ -77,6 +76,17 @@ npm install
 # Install backend dependencies
 cd ../backend
 npm install
+cd ..
+```
+
+#### Install Python dependencies for LayoutLM service
+
+```bash
+cd backend/layoutlm-service
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cd ../..
 ```
 
 ### 3. Configure environment variables
@@ -92,33 +102,34 @@ Edit the `.env` file if needed:
 
 ```env
 PORT=3000
-OLLAMA_HOST=http://localhost:11434
-OLLAMA_MODEL=llava
+LAYOUTLM_HOST=http://localhost:8001
 ```
 
 ## Running the Application
 
 ### Development Mode
 
-Run both frontend and backend concurrently:
+You need to run three services:
 
 ```bash
+# Terminal 1 - LayoutLM Microservice
+cd backend/layoutlm-service
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+python3 app.py
+
+# Terminal 2 - Backend API
+cd backend
 npm run dev
-```
 
-Or run them separately:
-
-```bash
-# Terminal 1 - Backend
-npm run dev:backend
-
-# Terminal 2 - Frontend
-npm run dev:frontend
+# Terminal 3 - Frontend
+cd frontend
+npm run dev
 ```
 
 The application will be available at:
 - **Frontend**: http://localhost:5173
 - **Backend API**: http://localhost:3000
+- **LayoutLM Service**: http://localhost:8001
 
 ### Production Build
 

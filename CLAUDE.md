@@ -27,3 +27,22 @@ You MUST read the overview resource to understand the complete workflow. The inf
 </CRITICAL_INSTRUCTION>
 
 <!-- BACKLOG.MD MCP GUIDELINES END -->
+
+## GIT COMMIT WORKFLOW
+
+**CRITICAL: Always commit when completing tasks**
+
+When you complete a task, you MUST create a git commit with the changes. Follow these steps:
+
+1. Complete the task implementation
+2. Mark the task as completed in Backlog
+3. Create a git commit with a descriptive message that references the task
+4. Format: `[task-id] Brief description of what was completed`
+
+Example:
+```
+git add .
+git commit -m "[task-4] Implement document upload UI with drag-and-drop support"
+```
+
+This ensures all work is tracked in version control and linked to the corresponding task.

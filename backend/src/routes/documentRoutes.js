@@ -2,7 +2,7 @@ import express from 'express';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
-import { analyzeDocument } from '../services/ollamaService.js';
+import { analyzeDocument } from '../services/layoutlmService.js';
 
 const router = express.Router();
 

@@ -8,7 +8,7 @@ The goal of this application is to support a reviewer of these documents to go t
 
 ### Technology requirements
 
-The front end should be a React application based on tailwind.css. The backend should be Node.js application that connects to a local LLM using Ollama, which has to be install locally.
+The front end should be a React application based on tailwind.css. The backend should be Node.js application that connects to a Python microservice running LayoutLM Document QA model for document analysis. The LayoutLM service runs locally using PyTorch with Apple Silicon MPS support.
 
 ### Key Features
 
@@ -61,10 +61,11 @@ The front end should be a React application based on tailwind.css. The backend s
 - File handling and validation
 - Error handling and logging
 
-#### LLM Integration (Ollama)
-- Local installation required
-- Prompt engineering for document analysis
-- Vision model capability for image analysis (e.g., LLaVA, Bakllava)
+#### LLM Integration (LayoutLM via Python Microservice)
+- LayoutLM Document QA model (impira/layoutlm-document-qa)
+- FastAPI microservice wrapper
+- Question-answering approach for document analysis
+- Optimized for Apple Silicon with MPS
 - Structured response parsing
 
 ### Success Metrics

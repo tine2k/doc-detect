@@ -2,11 +2,15 @@ import { useState } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
+import { getFullUrl } from '../config/api';
 
 // Configure PDF.js worker
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
 
 function DocumentPreview({ fileUrl, mimeType, filename }) {
+  // Construct full URL if fileUrl is relative
+  const fullFileUrl = getFullUrl(fileUrl);
+
   const [numPages, setNumPages] = useState(null);
   const [pageNumber, setPageNumber] = useState(1);
   const [zoom, setZoom] = useState(1);
@@ -77,7 +81,7 @@ function DocumentPreview({ fileUrl, mimeType, filename }) {
         {isImage && (
           <div className="flex items-center justify-center p-4">
             <img
-              src={fileUrl}
+              src={fullFileUrl}
               alt={filename}
               style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
               className="max-w-full h-auto transition-transform"
@@ -88,7 +92,7 @@ function DocumentPreview({ fileUrl, mimeType, filename }) {
         {isPDF && (
           <div className="flex flex-col items-center p-4">
             <Document
-              file={fileUrl}
+              file={fullFileUrl}
               onLoadSuccess={onDocumentLoadSuccess}
               onLoadError={onDocumentLoadError}
               loading={
