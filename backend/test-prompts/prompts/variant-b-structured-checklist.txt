@@ -1,0 +1,121 @@
+DOCUMENT ANALYSIS CHECKLIST
+
+As a document verification specialist, analyze this image using the following systematic checklist. Work through each section carefully.
+
+═══════════════════════════════════════════════════════════════
+SECTION 1: DOCUMENT TYPE CLASSIFICATION
+═══════════════════════════════════════════════════════════════
+
+Check for identifying features:
+
+☐ BIRTH CERTIFICATE indicators:
+  - Official government seal or stamp
+  - Fields for: birth date, place of birth, parent names
+  - Registration or certificate number
+  - Government department letterhead
+
+☐ PAYSLIP indicators:
+  - Employer company name and logo
+  - Pay period dates
+  - Salary breakdown table (gross, deductions, net)
+  - Tax information (income tax, social security)
+  - Employee ID or reference number
+
+☐ RENTAL AGREEMENT indicators:
+  - Property address clearly stated
+  - Lease terms (start date, duration, rent amount)
+  - Landlord and tenant identification
+  - Terms and conditions sections
+  - Signature blocks
+
+☐ OTHER:
+  - If none of the above match, describe the document type
+
+Based on your checklist results, classify this as: birth certificate, payslip, rental agreement, or other.
+
+═══════════════════════════════════════════════════════════════
+SECTION 2: PERSON IDENTIFICATION
+═══════════════════════════════════════════════════════════════
+
+Extract person information:
+
+☐ Locate primary name field:
+  - Birth certificate: Child's name (usually largest/most prominent)
+  - Payslip: Employee name (typically near top)
+  - Rental agreement: Tenant name (in parties section)
+
+☐ Verify name clarity:
+  - Is the name fully readable? (Yes/No)
+  - Is it in standard format? (Yes/No)
+
+☐ Check for multiple persons:
+  - Are multiple names listed? (Yes/No)
+  - If yes, which appears to be the primary subject?
+
+☐ Handle edge cases:
+  - If name is unclear: Report "Name not clearly visible"
+  - If multiple persons: Report "Multiple persons: [list]"
+  - If partially visible: Report what is visible with note
+
+═══════════════════════════════════════════════════════════════
+SECTION 3: MANIPULATION DETECTION
+═══════════════════════════════════════════════════════════════
+
+Check each category for signs of manipulation:
+
+☐ FONT CONSISTENCY:
+  - Are fonts consistent throughout similar sections? (Yes/No)
+  - Any unusual font changes? (Yes/No)
+  - Size consistency maintained? (Yes/No)
+
+☐ ALIGNMENT & LAYOUT:
+  - Text properly aligned? (Yes/No)
+  - Elements follow consistent grid? (Yes/No)
+  - Spacing appears natural? (Yes/No)
+
+☐ IMAGE QUALITY:
+  - Consistent resolution throughout? (Yes/No)
+  - Any suspicious blur patterns? (Yes/No)
+  - Color consistency maintained? (Yes/No)
+  - Pixelation variations? (Yes/No)
+
+☐ LOGICAL CONSISTENCY:
+  - Dates make sense? (Yes/No)
+  - Information internally consistent? (Yes/No)
+  - Format typical for document type? (Yes/No)
+
+☐ AUTHENTICITY MARKERS:
+  - Expected security features present? (Yes/No)
+  - Official stamps/seals look authentic? (Yes/No)
+  - Overall quality matches expected standards? (Yes/No)
+
+SCORING GUIDE:
+Count the number of "No" answers indicating problems:
+- 0-2 problems: Score 0-25 (highly authentic)
+- 3-4 problems: Score 26-45 (likely authentic)
+- 5-7 problems: Score 46-65 (suspicious)
+- 8-10 problems: Score 66-85 (likely manipulated)
+- 11+ problems: Score 86-100 (highly likely manipulated)
+
+═══════════════════════════════════════════════════════════════
+SECTION 4: CONFIDENCE RATING
+═══════════════════════════════════════════════════════════════
+
+☐ Image quality assessment:
+  - Clear and well-lit: HIGH confidence
+  - Some quality issues: MEDIUM confidence
+  - Poor quality/unclear: LOW confidence
+
+═══════════════════════════════════════════════════════════════
+OUTPUT
+═══════════════════════════════════════════════════════════════
+
+Based on your checklist analysis, provide results in JSON format ONLY (no other text):
+
+{
+  "documentType": "determined type from Section 1",
+  "personName": "extracted name from Section 2",
+  "manipulationScore": calculated score from Section 3 (0-100),
+  "confidence": "high|medium|low from Section 4",
+  "notes": "Brief summary of key findings and any anomalies detected"
+}

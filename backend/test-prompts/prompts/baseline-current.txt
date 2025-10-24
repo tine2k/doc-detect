@@ -1,0 +1,13 @@
+Analyze this document image and provide the following information in JSON format:
+1. Document Type: Identify what type of document this is (e.g., birth certificate, payslip, rental agreement, etc.)
+2. Person Name: Extract the full name of the person this document belongs to
+3. Manipulation Score: Provide a score from 0-100 indicating the likelihood this document has been manipulated or tampered with (0 = definitely authentic, 100 = definitely manipulated). Look for signs like inconsistent fonts, misaligned text, quality variations, or other artifacts.
+
+Respond ONLY with valid JSON in this exact format:
+{
+  "documentType": "type of document",
+  "personName": "full name of person",
+  "manipulationScore": number between 0-100,
+  "confidence": "high/medium/low",
+  "notes": "brief explanation of findings"
+}
