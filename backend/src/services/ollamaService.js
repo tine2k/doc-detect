@@ -26,7 +26,7 @@ Respond ONLY with valid JSON in this exact format:
 }`;
 
     const response = await ollama.chat({
-      model: process.env.OLLAMA_MODEL || 'llava',
+      model: process.env.OLLAMA_MODEL || 'llava:13b',
       messages: [
         {
           role: 'user',
