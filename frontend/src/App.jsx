@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import DocumentUpload from './components/DocumentUpload'
 import ResultsDisplay from './components/ResultsDisplay'
-import './App.css'
 
 function App() {
   const [analysisResult, setAnalysisResult] = useState(null)
